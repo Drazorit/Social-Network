@@ -1,0 +1,20 @@
+<Window x:Class="SocialModerator.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:SocialModerator.App.Views"
+        Title="Панель модератора" Width="1000" Height="680" MinWidth="750" MinHeight="500"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="10">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Button DockPanel.Dock="Right" Content="Выйти" Click="OnLogout" Padding="12,4" />
+            <TextBlock x:Name="UserText" VerticalAlignment="Center" />
+        </DockPanel>
+        <TabControl x:Name="Tabs" SelectionChanged="OnTabChanged">
+            <TabItem Header="Пользователи"><views:UsersView x:Name="UsersTab" /></TabItem>
+            <TabItem Header="Публикации"><views:PostsView x:Name="PostsTab" /></TabItem>
+            <TabItem Header="Комментарии"><views:CommentsView x:Name="CommentsTab" /></TabItem>
+            <TabItem Header="Статистика"><views:StatsView x:Name="StatsTab" /></TabItem>
+            <TabItem Header="Журнал модерации"><views:LogsView x:Name="LogsTab" /></TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
