@@ -1,0 +1,16 @@
+<article class="card mb-3">
+  <div class="card-body">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      {% if post.author.profile.avatar %}<img class="avatar" src="{{ post.author.profile.avatar.url }}" alt="">{% endif %}
+      <strong>{{ post.author.username }}</strong>
+      <small class="text-body-secondary">{{ post.created_at|date:"d.m.Y H:i" }}</small>
+      <span class="badge ms-auto {% if post.status == 'approved' %}text-bg-success{% elif post.status == 'rejected' %}text-bg-danger{% else %}text-bg-secondary{% endif %}">{{ post.get_status_display }}</span>
+    </div>
+    <div class="text-break">{{ post.text|linebreaks }}</div>
+    {% if post.image %}<img class="img-fluid rounded mb-2" src="{{ post.image.url }}" alt="Картинка к публикации">{% endif %}
+    <div class="d-flex gap-3 small">
+      <span>Оценок: {{ post.likes_count }}{% if post.rating %} (средняя {{ post.rating|floatformat:1 }}){% endif %}</span>
+      <a href="{% url 'post' post.pk %}">Комментариев: {{ post.comments_count }}</a>
+    </div>
+  </div>
+</article>

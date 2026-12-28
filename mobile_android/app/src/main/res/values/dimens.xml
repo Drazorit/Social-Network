@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="space">16dp</dimen>
+    <dimen name="space_small">8dp</dimen>
+    <dimen name="touch">48dp</dimen>
+    <dimen name="avatar">40dp</dimen>
+    <dimen name="avatar_large">96dp</dimen>
+    <dimen name="image_max">240dp</dimen>
+</resources>

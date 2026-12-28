@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Social Network</string>
+    <string name="server">Адрес сервера</string>
+    <string name="username">Логин</string>
+    <string name="password">Пароль</string>
+    <string name="login">Войти</string>
+    <string name="register">Регистрация</string>
+    <string name="required">Заполните поле</string>
+    <string name="home">Главная</string>
+    <string name="search">Поиск</string>
+    <string name="profile">Профиль</string>
+    <string name="new_post">Новая публикация</string>
+    <string name="post_hint">Что у вас нового?</string>
+    <string name="save">Сохранить</string>
+    <string name="saved">Сохранено</string>
+    <string name="saved_offline">Сохранено локально. Нет сети</string>
+    <string name="error_network">Нет связи с сервером</string>
+    <string name="error_server">Ошибка сервера %1$d: %2$s</string>
+    <string name="error_address">Неверный адрес сервера</string>
+    <string name="status_local">Ожидает отправки</string>
+    <string name="status_pending">На проверке</string>
+    <string name="status_approved">Одобрено</string>
+    <string name="status_rejected">Отклонено</string>
+    <string name="counters">Оценок: %1$d · Комментариев: %2$d</string>
+    <string name="rating">Оценок: %1$d · Средняя: %2$s</string>
+    <string name="your_mark">Ваша оценка: %1$d из 5</string>
+    <string name="no_mark">Вы ещё не поставили оценку</string>
+    <string name="remove_mark">Убрать оценку</string>
+    <string name="comment_hint">Комментарий</string>
+    <string name="send">Отправить</string>
+    <string name="change_avatar">Сменить аватар</string>
+    <string name="bio">О себе</string>
+    <string name="logout">Выйти</string>
+    <string name="avatar">Аватар</string>
+    <string name="picture">Картинка к публикации</string>
+</resources>

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3">{{ title }}</h1>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+  {{ form.as_div }}
+  <button class="btn btn-primary mt-3">{{ button }}</button>
+</form>
+{% endblock %}

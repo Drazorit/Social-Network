@@ -1,0 +1,7 @@
+{% if page.paginator.num_pages > 1 %}
+<nav class="d-flex justify-content-between align-items-center">
+  {% if page.has_previous %}<a class="btn btn-outline-primary" href="?page={{ page.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}">Назад</a>{% else %}<span></span>{% endif %}
+  <span>Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn btn-outline-primary" href="?page={{ page.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}">Вперёд</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}

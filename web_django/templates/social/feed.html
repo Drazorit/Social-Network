@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<form class="input-group mb-3">
+  <input class="form-control" name="q" value="{{ query }}" placeholder="Поиск по тексту или автору">
+  <button class="btn btn-primary">Найти</button>
+</form>
+{% for post in page %}{% include 'includes/post_card.html' %}{% empty %}<p>Публикаций пока нет.</p>{% endfor %}
+{% include 'includes/pagination.html' %}
+{% endblock %}

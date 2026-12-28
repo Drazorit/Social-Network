@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3">Личный кабинет</h1>
+<div class="card mb-4"><div class="card-body">
+  {% if profile.avatar %}<img class="avatar avatar-lg mb-2" src="{{ profile.avatar.url }}" alt="Ваш аватар">{% endif %}
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_div }}<button class="btn btn-primary mt-2">Сохранить профиль</button></form>
+</div></div>
+<h2 class="h5">Мои публикации</h2>
+{% for post in page %}{% include 'includes/post_card.html' %}{% empty %}<p>У вас пока нет публикаций. <a href="{% url 'post_new' %}">Создать первую</a></p>{% endfor %}
+{% include 'includes/pagination.html' %}
+{% endblock %}

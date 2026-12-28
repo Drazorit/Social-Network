@@ -1,0 +1,5 @@
+{% extends 'social/form.html' %}
+{% block content %}
+<h1 class="h3">Вход</h1>
+<form method="post">{% csrf_token %}{{ form.as_div }}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-primary mt-3">Войти</button></form>
+{% endblock %}

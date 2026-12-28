@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#AEB8FF</color>
+    <color name="on_primary">#10185C</color>
+    <color name="approved">#7BD88F</color>
+    <color name="rejected">#FF8A80</color>
+    <color name="pending">#BDBDBD</color>
+</resources>

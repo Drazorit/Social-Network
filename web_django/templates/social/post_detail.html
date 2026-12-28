@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'includes/post_card.html' %}
+{% if user.pk == post.author_id or user.is_staff %}
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'post_edit' post.pk %}">Изменить</a>
+  <a class="btn btn-sm btn-outline-danger" href="{% url 'post_delete' post.pk %}">Удалить</a>
+{% endif %}
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'like' post.pk %}" class="my-3 d-flex flex-wrap gap-2 align-items-center">
+  {% csrf_token %}<span>Ваша оценка:</span>
+  {% for mark in marks %}<button name="value" value="{{ mark }}" class="btn btn-sm {% if my_like.value == mark %}btn-primary{% else %}btn-outline-primary{% endif %}">{{ mark }}</button>{% endfor %}
+  {% if my_like %}<button name="remove" value="1" class="btn btn-sm btn-link">Убрать</button>{% endif %}
+</form>
+{% endif %}
+<h2 class="h5 mt-4">Комментарии</h2>
+{% for comment in comments %}
+<div class="card mb-2"><div class="card-body py-2">
+  <strong>{{ comment.author.username }}</strong> <small class="text-body-secondary">{{ comment.created_at|date:"d.m.Y H:i" }}</small>
+  <div class="text-break">{{ comment.text|linebreaksbr }}</div>
+  {% if user.pk == comment.author_id or user.is_staff %}
+  <form method="post" action="{% url 'comment_delete' comment.pk %}">{% csrf_token %}<button class="btn btn-sm btn-link text-danger p-0">Удалить</button></form>
+  {% endif %}
+</div></div>
+{% empty %}<p>Комментариев пока нет.</p>{% endfor %}
+{% if user.is_authenticated %}
+<form method="post" class="mt-3">{% csrf_token %}{{ form.as_div }}<button class="btn btn-primary mt-2">Отправить</button></form>
+{% else %}<p><a href="{% url 'login' %}?next={{ request.path }}">Войдите</a>, чтобы комментировать и ставить оценки.</p>{% endif %}
+{% endblock %}
